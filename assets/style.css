@@ -1,0 +1,369 @@
+:root {
+    --bg: #eef3f8;
+    --card: #ffffff;
+    --text: #123;
+    --muted: #607086;
+    --line: #dbe4ee;
+    --primary: #1f5f8b;
+    --primary-dark: #174968;
+    --danger: #c0392b;
+    --shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+    --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(180deg, #f4f8fc 0%, var(--bg) 100%);
+    color: var(--text);
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 12px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.primary:hover { background: var(--primary-dark); }
+
+.secondary {
+    background: #e9eff5;
+    color: #234;
+}
+
+.danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    background: linear-gradient(90deg, #15486f, #215f8a);
+    color: #fff;
+    box-shadow: var(--shadow);
+}
+
+.topbar__title {
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.topbar__subtitle {
+    opacity: 0.88;
+    margin-top: 4px;
+    font-size: 0.95rem;
+}
+
+.topbar__actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.layout {
+    padding: 22px;
+    display: grid;
+    gap: 18px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 16px 18px;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.control-group select {
+    min-width: 160px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.message {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.sidebar {
+    display: grid;
+    gap: 18px;
+}
+
+.scheduler-column {
+    display: grid;
+    gap: 18px;
+}
+
+.panel,
+.scheduler-card,
+.bookings-card {
+    padding: 18px;
+}
+
+.panel h3,
+.scheduler-head h2 {
+    margin: 0 0 12px 0;
+    font-size: 1.1rem;
+}
+
+.table-wrap {
+    overflow: auto;
+}
+
+.data-table,
+.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    background: #fff;
+}
+
+.data-table th,
+.data-table td,
+.mini-table th,
+.mini-table td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+.data-table tbody tr:hover {
+    background: #f7fbff;
+}
+
+.row-action {
+    background: #edf4fa;
+    color: #123;
+    border-radius: 10px;
+    padding: 7px 10px;
+}
+
+.room-pill {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.status-ready { background: #22c55e; }
+.status-cleanup { background: #f59e0b; }
+.status-dirty { background: #ef4444; }
+
+.status-list {
+    display: grid;
+    gap: 10px;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #334;
+}
+
+.status-bar {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.scheduler-card {
+    min-height: 760px;
+}
+
+.scheduler-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.scheduler-head h2 {
+    margin-bottom: 6px;
+}
+
+.scheduler-hint {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+#scheduler {
+    width: 100%;
+    min-height: 680px;
+}
+
+.booking-event {
+    padding: 4px 2px;
+    line-height: 1.2;
+}
+
+.booking-event__name {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.booking-event__meta {
+    font-size: 12px;
+    opacity: 0.95;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.modal__panel {
+    position: relative;
+    z-index: 1;
+    width: min(560px, 100%);
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    padding: 18px;
+}
+
+.modal__panel--compact {
+    width: min(620px, 100%);
+}
+
+.modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.modal__header--big h2 {
+    font-size: 2rem;
+    margin: 0;
+    font-weight: 800;
+}
+
+.icon-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    background: #eff4f8;
+    font-size: 1.3rem;
+}
+
+.modal__form {
+    display: grid;
+    gap: 12px;
+}
+
+.modal__form label {
+    display: grid;
+    gap: 5px;
+    color: #2b3a4d;
+    font-weight: 700;
+}
+
+.modal__form input,
+.modal__form select,
+.modal__form textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 7px 8px;
+    background: #fff;
+    font-weight: 400;
+}
+
+.modal__form textarea {
+    resize: vertical;
+}
+
+.modal__actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.modal__actions--left {
+    justify-content: flex-start;
+}
+
+@media (max-width: 1100px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .topbar,
+    .controls,
+    .scheduler-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
